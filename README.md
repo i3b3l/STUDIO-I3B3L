@@ -5,7 +5,7 @@
 
   **independent digital studio**
 
-  to create is to make possible.
+  materializing ideas.
 
   [**Visit the studio ↗**](https://i3b3l.vercel.app) · [GitHub](https://github.com/i3b3l)
 
