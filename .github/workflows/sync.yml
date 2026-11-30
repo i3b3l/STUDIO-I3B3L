@@ -3,38 +3,53 @@ on:
   workflow_dispatch:
   schedule:
     - cron: '23 12 * * *'
+  push:
+    branches:
+      - 'v9/studio-registry'
 permissions:
-  contents: write
+  contents: read
 concurrency:
-  group: studio-catalog-audit
+  group: studio-catalog-${{ github.ref }}
   cancel-in-progress: false
 jobs:
-  sync:
-    if: github.ref == 'refs/heads/main'
+  audit:
     runs-on: ubuntu-latest
-    timeout-minutes: 5
+    timeout-minutes: 15
     steps:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
         with:
           persist-credentials: false
-      - name: Test synchronization
-        run: node scripts/sync.test.mjs
-      - name: Synchronize approved production manifest
+      - name: Run regression tests
         run: |
-          node scripts/sync.mjs --remote
-          node scripts/sync.mjs --remote --check
-      - name: Commit only generated catalog and pages
+          for test in scale recovery release independence generate engine sync; do
+            node "scripts/$test.test.mjs" || exit 1
+          done
+      - name: Validate real production manifests without writes
+        run: node scripts/ci-sync.mjs
+  sync:
+    needs: audit
+    if: github.ref == 'refs/heads/main'
+    permissions:
+      contents: write
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Synchronize approved manifests
+        run: node scripts/ci-sync.mjs --apply
+      - name: Commit generated changes only
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
           set -euo pipefail
-          git add -- catalog/previe.json index.html projetos/previe/index.html
           if git diff --cached --quiet; then
             echo "No approved changes"
             exit 0
           fi
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          git commit -m 'Sync approved previe catalog'
+          git commit -m 'Sync approved studio catalog'
           gh auth setup-git
           git push origin HEAD:main
