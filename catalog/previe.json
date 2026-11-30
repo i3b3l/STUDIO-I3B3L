@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "id": "previe",
+  "status": "published",
+  "approved": true,
+  "version": 1,
+  "url": "https://useprevie.vercel.app/",
+  "summary": "Simulador de stories e status. Visualize antes de compartilhar.",
+  "features": [
+    {
+      "title": "Visualize",
+      "description": "Simule stories e status antes de publicar."
+    },
+    {
+      "title": "Organize",
+      "description": "Adicione fotos e reorganize a sequência."
+    },
+    {
+      "title": "Experimente",
+      "description": "Confira sua composição em uma interface minimalista."
+    }
+  ]
+}

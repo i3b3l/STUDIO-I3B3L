@@ -1,0 +1,22 @@
+name: Studio catalog audit
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '23 12 * * *'
+permissions:
+  contents: read
+concurrency:
+  group: studio-catalog-audit
+  cancel-in-progress: false
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@11bd719a0e3290d2eb38a0115c282b60819aada7
+        with:
+          persist-credentials: false
+      - name: Test synchronization
+        run: node scripts/sync.test.mjs
+      - name: Check approved production manifest
+        run: node scripts/sync.mjs --remote --check
