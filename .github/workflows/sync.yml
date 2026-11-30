@@ -1,15 +1,16 @@
-name: Studio catalog audit
+name: Studio catalog sync
 on:
   workflow_dispatch:
   schedule:
     - cron: '23 12 * * *'
 permissions:
-  contents: read
+  contents: write
 concurrency:
   group: studio-catalog-audit
   cancel-in-progress: false
 jobs:
-  audit:
+  sync:
+    if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
@@ -18,5 +19,22 @@ jobs:
           persist-credentials: false
       - name: Test synchronization
         run: node scripts/sync.test.mjs
-      - name: Check approved production manifest
-        run: node scripts/sync.mjs --remote --check
+      - name: Synchronize approved production manifest
+        run: |
+          node scripts/sync.mjs --remote
+          node scripts/sync.mjs --remote --check
+      - name: Commit only generated catalog and pages
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          git add -- catalog/previe.json index.html projetos/previe/index.html
+          if git diff --cached --quiet; then
+            echo "No approved changes"
+            exit 0
+          fi
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -m 'Sync approved previe catalog'
+          gh auth setup-git
+          git push origin HEAD:main
