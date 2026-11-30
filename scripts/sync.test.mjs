@@ -8,12 +8,12 @@ const root=process.cwd(), files=['index.html','projetos/previe/index.html','cata
 const base=JSON.parse(readFileSync('catalog/previe.json','utf8'));
 const cases=[
 ['unchanged',base,200,true],
-['new approved',{...base,version:2,features:[...base.features,{title:'<script>test</script>',description:'Synthetic only'}]},200,true],
-['unapproved',{...base,version:2,approved:false},200,false],
-['draft',{...base,version:2,status:'draft'},200,false],
+['new approved',{...base,version:base.version+1,features:[...base.features.slice(0,7),{title:'<script>test</script>',description:'Synthetic only'}]},200,true],
+['unapproved',{...base,version:base.version+1,approved:false},200,false],
+['draft',{...base,version:base.version+1,status:'draft'},200,false],
 ['old',{...base,version:0},200,false],
 ['conflict',{...base,summary:'changed'},200,false],
-['wrong URL',{...base,version:2,url:'https://example.com/'},200,false],
+['wrong URL',{...base,version:base.version+1,url:'https://example.com/'},200,false],
 ['missing',base,404,false],
 ['bad JSON','invalid',200,false]
 ];
