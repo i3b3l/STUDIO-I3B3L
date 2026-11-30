@@ -3,9 +3,9 @@
   "id": "previe",
   "status": "published",
   "approved": true,
-  "version": 1,
+  "version": 2,
   "url": "https://useprevie.vercel.app/",
-  "summary": "Simulador de stories e status. Visualize antes de compartilhar.",
+  "summary": "Simulador de stories e status. Organize, visualize e compartilhe fotos e vídeos em 9:16.",
   "features": [
     {
       "title": "Visualize",
@@ -18,6 +18,22 @@
     {
       "title": "Experimente",
       "description": "Confira sua composição em uma interface minimalista."
+    },
+    {
+      "title": "Fotos e vídeos",
+      "description": "Organize mídias em sequências independentes para Instagram e WhatsApp."
+    },
+    {
+      "title": "Renderização fiel",
+      "description": "Prepare fotos em PNG e vídeos compatíveis em MP4, com recorte central em 1080 × 1920 e preservação da faixa de áudio."
+    },
+    {
+      "title": "Compartilhamento",
+      "description": "Compartilhe a sequência renderizada, na ordem escolhida, pelo menu nativo do dispositivo."
+    },
+    {
+      "title": "Privacidade e offline",
+      "description": "Processamento local, originais preservados e acesso offline após o carregamento inicial."
     }
   ]
 }
