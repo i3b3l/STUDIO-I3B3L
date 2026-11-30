@@ -5,7 +5,7 @@
 
   **independent digital studio**
 
-  little ideas, big things.
+  to create is to make possible.
 
   [**Visit the studio ↗**](https://i3b3l.vercel.app) · [GitHub](https://github.com/i3b3l)
 
@@ -104,7 +104,7 @@ A compilação exclui scripts internos, catálogos e templates do conteúdo serv
 
 <div align="center">
 
-**by i3b3l.**
+**by Izabel.**
 
 made with :3
 
