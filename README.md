@@ -5,7 +5,7 @@
 
   **independent digital studio**
 
-  materializing ideas.
+  materializing ideas, creating possibilities.
 
   [**Visit the studio ↗**](https://i3b3l.vercel.app) · [GitHub](https://github.com/i3b3l)
 
