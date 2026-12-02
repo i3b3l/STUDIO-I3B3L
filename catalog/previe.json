@@ -3,8 +3,8 @@
   "id": "previe",
   "status": "published",
   "approved": true,
-  "version": 2,
-  "url": "https://useprevie.vercel.app/",
+  "version": 3,
+  "url": "https://previe-i3b3l.vercel.app/",
   "summary": "Simulador de stories e status. Organize, visualize e compartilhe fotos e vídeos em 9:16.",
   "features": [
     {
@@ -34,6 +34,10 @@
     {
       "title": "Privacidade e offline",
       "description": "Processamento local, originais preservados e acesso offline após o carregamento inicial."
+    },
+    {
+      "title": "Navegação por gestos",
+      "description": "Alterne Instagram e WhatsApp com um deslize nas áreas livres, mantendo a navegação entre mídias na prévia preenchida."
     }
   ]
 }

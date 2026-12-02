@@ -23,7 +23,7 @@ Este repositório reúne o portfólio oficial do studio e a infraestrutura que m
 
 | Produto | Propósito | Acesso |
 | --- | --- | --- |
-| **previe.** | Visualizar e organizar fotos para stories e status antes de publicar. | [Aplicativo](https://useprevie.vercel.app) · [Portfólio](https://i3b3l.vercel.app/projetos/previe/) |
+| **previe.** | Visualizar e organizar fotos para stories e status antes de publicar. | [Aplicativo](https://previe-i3b3l.vercel.app) · [Portfólio](https://i3b3l.vercel.app/projetos/previe/) |
 
 Apenas produtos aprovados e publicados integram o catálogo.
 

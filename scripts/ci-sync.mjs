@@ -5,7 +5,7 @@ import {release} from './release.mjs';
 const registry=JSON.parse(readFileSync('catalog/registry.json','utf8'));
 validateRegistry(registry);
 // Production sources must be reviewed explicitly in source control.
-const allowed=new Set(['https://useprevie.vercel.app/project.json']);
+const allowed=new Set(['https://previe-i3b3l.vercel.app/project.json']);
 for(const p of registry.projects)if(p.enabled&&!allowed.has(p.manifest))throw Error('Source requires review: '+p.id);
 const apply=process.argv.includes('--apply');
 if(apply&&(process.env.GITHUB_ACTIONS!=='true'||process.env.GITHUB_REF!=='refs/heads/main'))throw Error('Writes restricted to main CI');

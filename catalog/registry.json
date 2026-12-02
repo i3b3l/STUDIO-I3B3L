@@ -5,8 +5,8 @@
       "id": "previe",
       "name": "previe.",
       "enabled": true,
-      "url": "https://useprevie.vercel.app/",
-      "manifest": "https://useprevie.vercel.app/project.json",
+      "url": "https://previe-i3b3l.vercel.app/",
+      "manifest": "https://previe-i3b3l.vercel.app/project.json",
       "catalog": "catalog/previe.json",
       "detail": "projetos/previe/index.html"
     }
