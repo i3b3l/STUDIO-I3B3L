@@ -3,21 +3,33 @@
   "id": "acerte",
   "status": "published",
   "approved": true,
-  "version": 2,
+  "version": 3,
   "url": "https://acerte-i3b3l.vercel.app/",
-  "summary": "Organização de estudos e referências para concursos públicos.",
+  "summary": "Plataforma de preparação para concursos públicos que reúne objetivos de estudo, conteúdos programáticos, editais e acompanhamento de provas em uma experiência simples e organizada.",
   "features": [
     {
-      "title": "Objetivos",
-      "description": "Organização por concurso."
+      "title": "Seus próximos desafios",
+      "description": "Organize os estudos por concurso e cargo, com acesso direcionado a cada objetivo."
     },
     {
-      "title": "Editais",
-      "description": "Estrutura da prova e referências oficiais."
+      "title": "Contagem regressiva",
+      "description": "Acompanhe as datas das provas e o tempo restante para cada desafio."
     },
     {
-      "title": "Interface unificada",
-      "description": "Identidade verde e temas claro e escuro."
+      "title": "Estudo direcionado",
+      "description": "Consulte conteúdos programáticos, disciplinas e tópicos de revisão de cada edital."
+    },
+    {
+      "title": "Referências oficiais",
+      "description": "Encontre a estrutura das provas, editais e retificações disponíveis nas fontes oficiais."
+    },
+    {
+      "title": "Aprendizado interativo",
+      "description": "Acesso restrito ao quiz pessoal, com correção comentada e progresso salvo no navegador."
+    },
+    {
+      "title": "Experiência minimalista",
+      "description": "Interface responsiva, identidade verde e alternância entre temas claro e escuro."
     }
   ]
 }
