@@ -6,6 +6,8 @@ on:
   push:
     branches:
       - 'v9/studio-registry'
+      - 'integration/acerte-2.0'
+      - main
 permissions:
   contents: read
 concurrency:
