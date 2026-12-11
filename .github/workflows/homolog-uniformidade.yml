@@ -17,7 +17,7 @@ permissions:
 jobs:
   audit:
     if: github.ref == 'refs/heads/homolog/uniformidade'
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 15
     steps:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
@@ -107,3 +107,11 @@ jobs:
             console.log('PASS responsive, navigation, themes, keyboard, accessibility and reduced-motion contexts');
           } finally { await browser.close(); }
           JS
+      - name: Preserve browser screenshots
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: studio-uniformidade-screenshots
+          path: ${{ runner.temp }}/studio-screenshots/*.png
+          if-no-files-found: warn
+          retention-days: 7
