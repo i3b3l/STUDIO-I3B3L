@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "id": "acerte",
+  "status": "published",
+  "approved": true,
+  "version": 2,
+  "url": "https://acerte-i3b3l.vercel.app/",
+  "summary": "Organização de estudos e referências para concursos públicos.",
+  "features": [
+    {
+      "title": "Objetivos",
+      "description": "Organização por concurso."
+    },
+    {
+      "title": "Editais",
+      "description": "Estrutura da prova e referências oficiais."
+    },
+    {
+      "title": "Interface unificada",
+      "description": "Identidade verde e temas claro e escuro."
+    }
+  ]
+}
