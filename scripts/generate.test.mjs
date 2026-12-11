@@ -10,7 +10,7 @@ try{
  const original=generate(registry,base);
  for(const [p,s] of original)assert.equal(s,readFileSync(join(base,p),'utf8'),p);
  console.log('PASS original site byte-for-byte');
- if(registry.projects.some(p=>p.enabled&&p.id==='acerte')){assert.ok(original.get('index.html').includes('class="project acerte-project"'));assert.ok(original.get('projetos/acerte/index.html').includes('Uma questão de cada vez.'));assert.ok(original.get('index.html').includes(String(registry.projects.filter(p=>p.enabled).length).padStart(2,'0')+' — 2026'));console.log('PASS acerte identity and dynamic catalog count');}
+ if(registry.projects.some(p=>p.enabled&&p.id==='acerte')){assert.ok(original.get('index.html').includes('class="project acerte-project"'));assert.ok(original.get('projetos/acerte/index.html').includes('<h3>:✓</h3>'));assert.ok(original.get('projetos/acerte/index.html').includes('class="detail-hero acerte-detail"'));assert.ok(original.get('index.html').includes(String(registry.projects.filter(p=>p.enabled).length).padStart(2,'0')+' — 2026'));console.log('PASS acerte identity and dynamic catalog count');}
  const p={id:'alpha',name:'alpha. <test>',enabled:true,url:'https://alpha.example.com/',manifest:'https://alpha.example.com/project.json',catalog:'catalog/alpha.json',detail:'projetos/alpha/index.html'};
  const m={schema:1,id:p.id,url:p.url,status:'published',approved:true,version:1,summary:'Synthetic <script> only',features:[{title:'A & B',description:'Example'}]};
  writeFileSync(join(base,p.catalog),JSON.stringify(m));

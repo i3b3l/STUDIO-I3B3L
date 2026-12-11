@@ -3,17 +3,17 @@
   "id": "acerte",
   "status": "published",
   "approved": true,
-  "version": 4,
+  "version": 5,
   "url": "https://acerte-i3b3l.vercel.app/",
-  "summary": "Estude para concursos com quizzes interativos e conteúdos organizados por edital.",
+  "summary": "Estudo por questões. Pratique, revise e consolide seus conhecimentos de forma interativa.",
   "features": [
     {
       "title": "Pratique",
-      "description": "Responda questões com correção comentada."
+      "description": "Resolva questões comentadas."
     },
     {
       "title": "Estude",
-      "description": "Consulte os conteúdos de cada edital."
+      "description": "Explore os conteúdos do edital."
     }
   ]
 }

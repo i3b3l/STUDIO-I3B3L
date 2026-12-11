@@ -85,3 +85,8 @@ main:focus{outline:none}.details,.back{display:inline-flex;align-items:center;mi
 .acerte-project .acerte-screen{gap:5px;background:#fdfefd}
 .acerte-project .acerte-goal strong{color:#285a34}
 @media(max-width:650px){.acerte-project .acerte-goal{padding:4px 5px;gap:1px}}
+
+/* Detail CTA: product identity, including hover and keyboard focus. */
+.acerte-detail .cta{background:#1f6b36;color:#fff}
+.acerte-detail .cta:hover{background:#174e28}
+.acerte-detail .cta:focus-visible{outline-color:#1f6b36}
