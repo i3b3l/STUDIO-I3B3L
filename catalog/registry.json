@@ -9,6 +9,15 @@
       "manifest": "https://previe-i3b3l.vercel.app/project.json",
       "catalog": "catalog/previe.json",
       "detail": "projetos/previe/index.html"
+    },
+    {
+      "id": "acerte",
+      "name": "acerte.",
+      "enabled": true,
+      "url": "https://acerte-i3b3l.vercel.app/",
+      "manifest": "https://acerte-i3b3l.vercel.app/project.json",
+      "catalog": "catalog/acerte.json",
+      "detail": "projetos/acerte/index.html"
     }
   ]
 }
