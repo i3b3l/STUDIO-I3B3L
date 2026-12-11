@@ -17,7 +17,7 @@ export function generate(registry,base=root){
  const features=m=>'<section class="features" aria-label="Funcionalidades">'+m.features.map(f=>'<div class="feature"><h2>'+esc(f.title)+'</h2><p>'+esc(f.description)+'</p></div>').join('')+'</section>';
  const cards=entries.map(({p,m},i)=>{
  if(p.id==='previe')return replace(replace(card,/<span class="index">[^<]*<\/span>/,'<span class="index">'+String(i+1).padStart(2,'0')+' · Web app</span>'),/<h3>previe\.<\/h3><p>[^<]*<\/p>/,'<h3>previe.</h3><p>'+esc(m.summary)+'</p>');
- if(p.id==='acerte')return '<article class="project acerte-project"><div class="info"><span class="index">'+String(i+1).padStart(2,'0')+' · Web app</span><h3>'+esc(p.name)+'</h3><p>'+esc(m.summary)+'</p><div class="links"><a class="cta" href="'+esc(p.url)+'">Abrir '+esc(p.name)+' <span aria-hidden="true">↗</span></a><a class="details" href="'+esc(p.detail)+'">Conhecer projeto</a></div></div>'+acerteVisual+'</article>';
+ if(p.id==='acerte')return '<article class="project acerte-project"><div class="info"><span class="index">'+String(i+1).padStart(2,'0')+' · Educação &amp; tecnologia</span><h3>'+esc(p.name)+'</h3><p class="acerte-tagline">Uma questão de cada vez.</p><p>'+esc(m.summary)+'</p><div class="links"><a class="cta" href="'+esc(p.url)+'">Abrir '+esc(p.name)+' <span aria-hidden="true">↗</span></a><a class="details" href="'+esc(p.detail)+'">Conhecer projeto</a></div></div>'+acerteVisual+'</article>';
  return '<article class="project generic-project"><div class="info"><span class="index">'+String(i+1).padStart(2,'0')+' &middot; Web app</span><h3>'+esc(p.name)+'</h3><p>'+esc(m.summary)+'</p><div class="links"><a class="cta" href="'+esc(p.url)+'">Abrir '+esc(p.name)+'</a><a class="details" href="'+esc(p.detail)+'">Conhecer projeto</a></div></div><div class="visual" aria-hidden="true"><div class="tile">'+esc(p.name)+'</div></div></article>';
  });
  const outputs=new Map();
@@ -37,7 +37,7 @@ export function generate(registry,base=root){
  }
  page=replace(page,/<link rel="canonical" href="[^"]*">/,'<link rel="canonical" href="'+url+'">');
  page=replace(page,/<h1>previe\.<\/h1><p>[^<]*<\/p><a class="cta" href="[^"]*">[^<]*<\/a>/,'<h1>'+esc(p.name)+'</h1><p>'+summary+'</p><a class="cta" href="'+esc(p.url)+'">Abrir aplicativo <span aria-hidden="true">↗</span></a>');
- if(p.id==='acerte')page=replace(page,/<article class="project">[\s\S]*?<\/article>/,'<article class="project acerte-project"><div class="info"><span class="index">Web app · 2026</span><h3 class="product-tagline">Uma questão de cada vez.</h3><p>Consulte concursos, cargos, datas das provas e contagem regressiva em um só lugar.</p></div>'+acerteVisual+'</article>');
+ if(p.id==='acerte')page=replace(page,/<article class="project">[\s\S]*?<\/article>/,'<article class="project acerte-project"><div class="info"><span class="index">Educação &amp; tecnologia · 2026</span><h3 class="product-tagline">Uma questão de cada vez.</h3><p>Da leitura do edital à revisão dos conteúdos, organize a preparação por objetivo, no seu ritmo.</p></div>'+acerteVisual+'</article>');
  else page=replace(page,/<article class="project">[\s\S]*?<\/article>/,'<article class="project generic-project"><div class="info"><h3>'+esc(p.name)+'</h3><p>'+summary+'</p></div><div class="visual" aria-hidden="true"><div class="tile">'+esc(p.name)+'</div></div></article>');
  page=replace(page,/<section class="features" aria-label="Funcionalidades">[\s\S]*?<\/section>/,features(m));
  outputs.set(p.detail,page);
