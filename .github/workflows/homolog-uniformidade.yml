@@ -1,0 +1,109 @@
+name: Studio private preview verification
+on:
+  push:
+    branches: ['homolog/uniformidade']
+    paths:
+      - '.github/workflows/homolog-uniformidade.yml'
+      - 'scripts/**'
+      - 'assets/**'
+      - 'templates/**'
+      - 'catalog/**'
+      - 'index.html'
+      - 'projetos/**'
+      - 'sitemap.xml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  audit:
+    if: github.ref == 'refs/heads/homolog/uniformidade'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Regression tests
+        run: |
+          set -e
+          for test in scale recovery release independence generate engine sync; do
+            node "scripts/$test.test.mjs"
+          done
+      - name: Real manifest synchronization dry run
+        run: node scripts/ci-sync.mjs
+      - name: Build exact preview sources
+        run: node scripts/build.mjs
+      - name: Install pinned browser test dependencies
+        run: |
+          npm install --prefix "$RUNNER_TEMP/studio-checks" --no-save --ignore-scripts --no-audit --no-fund playwright@1.51.1 @axe-core/playwright@4.10.2
+          "$RUNNER_TEMP/studio-checks/node_modules/.bin/playwright" install --with-deps chromium
+      - name: Browser responsive and accessibility verification
+        run: |
+          set -e
+          python3 -m http.server 8765 --bind 127.0.0.1 --directory dist > "$RUNNER_TEMP/studio-http.log" 2>&1 &
+          server=$!
+          trap 'kill "$server" 2>/dev/null || true' EXIT
+          for i in $(seq 1 30); do curl --silent --fail http://127.0.0.1:8765/ > /dev/null && break; sleep 1; done
+          node --input-type=module <<'JS'
+          import assert from 'node:assert/strict';
+          import { createRequire } from 'node:module';
+          import { join } from 'node:path';
+          import { mkdirSync } from 'node:fs';
+          const require = createRequire(join(process.env.RUNNER_TEMP, 'studio-checks', 'package.json'));
+          const { chromium } = require('playwright');
+          const AxeBuilder = require('@axe-core/playwright').default;
+          const browser = await chromium.launch({headless:true});
+          const screenshots = join(process.env.RUNNER_TEMP,'studio-screenshots');
+          mkdirSync(screenshots,{recursive:true});
+          const root = 'http://127.0.0.1:8765';
+          const routes = ['/', '/projetos/acerte/', '/projetos/previe/'];
+          let cases=0, violations=[];
+          try {
+            for (const width of [320,390,768,1440]) for (const scheme of ['light','dark']) {
+              const context=await browser.newContext({viewport:{width,height:900},colorScheme:scheme,reducedMotion:'reduce'});
+              const page=await context.newPage();
+              const errors=[];
+              page.on('pageerror', e=>errors.push(e.message));
+              for (const route of routes) {
+                const response=await page.goto(root+route,{waitUntil:'networkidle'});
+                assert.equal(response.status(),200);
+                assert.equal(await page.locator('html').getAttribute('lang'),'pt-BR');
+                assert.equal(await page.locator('h1').count(),1);
+                assert.equal(await page.locator('body').evaluate(el=>el.classList.contains('dark')),scheme==='dark');
+                assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth <= innerWidth),'horizontal overflow '+route+' '+width);
+                assert.equal(await page.locator('#theme').getAttribute('aria-pressed'),String(scheme==='dark'));
+                if(route==='/'){
+                  assert.equal(await page.locator('article.project').count(),2);
+                  assert.equal(await page.locator('article.acerte-project').count(),1);
+                  assert.equal(await page.locator('article.acerte-project .acerte-phone').count(),1);
+                  assert.equal(await page.locator('article.project').first().locator('h3').innerText(),'previe.');
+                  assert.equal(await page.locator('article.acerte-project h3').innerText(),'acerte.');
+                }
+                if(route.includes('acerte')) {
+                  assert.ok((await page.locator('main').innerText()).includes('Uma questão de cada vez.'));
+                  assert.ok(await page.locator('a.cta[href="https://acerte-i3b3l.vercel.app/"]').count());
+                }
+                assert.equal(await page.locator('a[href*="acerte-semusa-personal"]').count(),0);
+                const audit=await new AxeBuilder({page}).withTags(['wcag2a','wcag2aa','wcag21a','wcag21aa']).analyze();
+                violations.push(...audit.violations.map(v=>({route,width,scheme,id:v.id,nodes:v.nodes.length})));
+                await page.screenshot({path:join(screenshots,scheme+'-'+width+'-'+(route==='/'?'home':route.split('/')[2])+'.png'),fullPage:true});
+                cases++;
+              }
+              await page.goto(root+'/',{waitUntil:'networkidle'});
+              await page.keyboard.press('Tab');
+              assert.equal(await page.evaluate(()=>document.activeElement.classList.contains('skip')),true);
+              await page.locator('#theme').click();
+              assert.equal(await page.locator('#theme').getAttribute('aria-pressed'),String(scheme!=='dark'));
+              await page.reload({waitUntil:'networkidle'});
+              assert.equal(await page.locator('#theme').getAttribute('aria-pressed'),String(scheme!=='dark'));
+              await page.locator('article.acerte-project a.details').click();
+              assert.ok(page.url().includes('/projetos/acerte/'));
+              assert.equal(await page.locator('#theme').getAttribute('aria-pressed'),String(scheme!=='dark'));
+              assert.deepEqual(errors,[]);
+              await context.close();
+            }
+            console.log(JSON.stringify({cases,screenshots:cases,accessibilityViolations:violations},null,2));
+            assert.equal(violations.length,0,'WCAG A/AA automated checks');
+            console.log('PASS responsive, navigation, themes, keyboard, accessibility and reduced-motion contexts');
+          } finally { await browser.close(); }
+          JS
